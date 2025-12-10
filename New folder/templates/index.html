@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Player | Stream & Download</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="glass-background"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-play-circle"></i>
+                <h1>Antigravity <span>Player</span></h1>
+            </div>
+            <p class="tagline">Stream instantly. Download seamlessly.</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="input-group">
+                    <input type="text" id="videoUrl" placeholder="Paste your video link here..." autocomplete="off">
+                    <button id="searchBtn">
+                        <span class="btn-text">Play</span>
+                        <i class="fa-solid fa-bolt"></i>
+                    </button>
+                </div>
+                <p id="statusMsg" class="status-msg"></p>
+            </div>
+
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Fetching satellite data from the server...</p>
+            </div>
+
+            <div id="playerSection" class="player-section hidden">
+                <div class="video-wrapper">
+                    <video id="mainPlayer" controls poster="">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h2 id="videoTitle">Video Title</h2>
+                    <p id="videoMeta">
+                        <span id="videoAuthor"><i class="fa-solid fa-user"></i> Author</span>
+                        <span id="videoDuration"><i class="fa-solid fa-clock"></i> 00:00</span>
+                    </p>
+                </div>
+
+                <div class="download-section">
+                    <h3><i class="fa-solid fa-download"></i> Download Options</h3>
+                    <div id="downloadLinks" class="download-grid">
+                        <!-- Links will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="#">Antigravity AI</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
